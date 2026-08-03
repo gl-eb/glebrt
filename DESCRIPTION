@@ -17,11 +17,10 @@ Encoding: UTF-8
 LazyData: true
 URL: https://github.com/gl-eb/glebrt
 BugReports: https://github.com/gl-eb/glebrt/issues
-RoxygenNote: 7.3.3
 Imports:
     cli,
     dplyr,
-    ggplot2,
+    ggplot2 (>= 4.0.0),
     purrr,
     rlang,
     scales,
@@ -37,3 +36,4 @@ Suggests:
     vdiffr,
     withr
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

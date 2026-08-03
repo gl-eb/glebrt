@@ -6,6 +6,8 @@
 \alias{glebrt-package}
 \title{glebrt: Gleb Ebert's Commonly Used Functions}
 \description{
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
 glebrt contains a collection of functions that I commonly use in my R projects.
 }
 \seealso{
@@ -18,6 +20,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Gleb G. Ebert \email{dev@gl-eb.me} (\href{https://orcid.org/0000-0002-7734-3824}{ORCID}) [copyright holder]
+
+Authors:
+\itemize{
+  \item Gleb G. Ebert \email{dev@gl-eb.me} (\href{https://orcid.org/0000-0002-7734-3824}{ORCID}) [copyright holder]
+}
 
 }
 \keyword{internal}

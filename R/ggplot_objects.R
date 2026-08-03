@@ -36,10 +36,14 @@ unset_legend <- function(gg) {
     ))
   }
 
-  gg$theme <- gg$theme[
-    !stringi::stri_detect(str = names(gg$theme), regex = "legend")
-  ]
-  gg$guides <- ggplot2::ggplot()$guides
+  # set any legend theme propert to NULL
+  for (t in names(gg@theme)) {
+    if (stringi::stri_detect(str = t, regex = "legend")) {
+      gg@theme[t] <- NULL
+    }
+  }
+  # reset guides to default
+  gg@guides <- ggplot2::ggplot()@guides
 
   return(gg)
 }
