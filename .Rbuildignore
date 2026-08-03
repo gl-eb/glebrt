@@ -4,3 +4,4 @@
 ^\.Rproj\.user$
 ^LICENSE\.md$
 ^.*\.code-workspace$
+^CITATION\.cff$
