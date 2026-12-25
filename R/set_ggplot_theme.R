@@ -7,23 +7,46 @@
 #' @param theme (character) The name of a ggplot2 complete theme (default: "theme_light")
 #' @param base_size (numeric) Base font size argument (base_size) passed onto ggplot theme
 #' @param font_family (character) Font family name
+#' @param ink,paper,accent (character) Colours to use for plotting
+#' @param palette_discrete,palette_continuous (character, function)
+#'  Either a character vector with colours or a function,
+#'  which returns a colour palette
+#' @seealso [ggplot2::theme()]
 #' @import ggplot2
 #' @export
 #' @examples
 #' \dontrun{
 #' set_ggplot_theme()
-#' set_ggplot_theme(theme = "theme_light")
 #' set_ggplot_theme(
 #'   theme = "theme_light",
 #'   base_size = 15,
 #'   font_family = "Fira Sans",
+#'   accent = "#c83f4c"
 #' )
 #' }
 
 set_ggplot_theme <- function(
   theme = "theme_light",
   base_size = 15,
-  font_family = "Fira Sans"
+  font_family = "Fira Sans",
+  ink = "black",
+  paper = "white",
+  accent = "#c83f4c",
+  palette_discrete = scales::manual_pal(
+    c(
+      "#000000",
+      "#56B4E9",
+      "#009E73",
+      "#E69F00",
+      "#0072B2",
+      "#F0E442",
+      "#D55E00",
+      "#CC79A7",
+      "#999999"
+    ),
+    type = "colour"
+  ),
+  palette_continuous = scales::pal_grey(start = 0.1, end = 0.9)
 ) {
   if (!exists(theme)) {
     cli::cli_abort(
@@ -75,12 +98,15 @@ set_ggplot_theme <- function(
   # set theme as requested
   theme_args <- list(
     base_size = base_size,
-    base_family = font_family
+    base_family = font_family,
+    accent = accent
   )
   do.call(theme, theme_args) |> eval() |> ggplot2::set_theme()
 
   # make facet strips less noticeable
   ggplot2::update_theme(
+    palette.colour.discrete = palette_discrete,
+    palette.colour.continuous = palette_continuous,
     strip.background = ggplot2::element_rect(color = "grey70", fill = "white"),
     strip.text = ggplot2::element_text(color = "black")
   )

@@ -3,7 +3,7 @@
     Code
       ggplot2::theme_get()
     Output
-      <theme>List of 144
+      <theme>List of 146
        $ line                            : <ggplot2::element_line>
         ..@ colour       : chr "black"
         ..@ linewidth    : num 0.682
@@ -68,7 +68,7 @@
        $ geom                            : <ggplot2::element_geom>
         ..@ ink        : chr "black"
         ..@ paper      : chr "white"
-        ..@ accent     : chr "#3366FF"
+        ..@ accent     : chr "#c83f4c"
         ..@ linewidth  : num 0.682
         ..@ borderwidth: num 0.682
         ..@ linetype   : int 1

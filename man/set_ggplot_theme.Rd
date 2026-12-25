@@ -7,7 +7,13 @@
 set_ggplot_theme(
   theme = "theme_light",
   base_size = 15,
-  font_family = "Fira Sans"
+  font_family = "Fira Sans",
+  ink = "black",
+  paper = "white",
+  accent = "#c83f4c",
+  palette_discrete = scales::manual_pal(c("#000000", "#56B4E9", "#009E73", "#E69F00",
+    "#0072B2", "#F0E442", "#D55E00", "#CC79A7", "#999999"), type = "colour"),
+  palette_continuous = scales::pal_grey()
 )
 }
 \arguments{
@@ -16,6 +22,12 @@ set_ggplot_theme(
 \item{base_size}{(numeric) Base font size argument (base_size) passed onto ggplot theme}
 
 \item{font_family}{(character) Font family name}
+
+\item{ink, paper, accent}{(character) Colours to use for plotting}
+
+\item{palette_discrete, palette_continuous}{(character, function)
+Either a character vector with colours or a function,
+which returns a colour palette}
 }
 \description{
 This function sets a global ggplot2 theme using ggplot2::set_theme().
@@ -25,11 +37,14 @@ as a font variant first (see `systemfonts::register_variant()`).
 \examples{
 \dontrun{
 set_ggplot_theme()
-set_ggplot_theme(theme = "theme_light")
 set_ggplot_theme(
   theme = "theme_light",
   base_size = 15,
   font_family = "Fira Sans",
+  accent = "#c83f4c"
 )
 }
+}
+\seealso{
+[ggplot2::theme()]
 }
