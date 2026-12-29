@@ -13,7 +13,7 @@ set_ggplot_theme(
   accent = "#c83f4c",
   palette_discrete = scales::manual_pal(c("#000000", "#56B4E9", "#009E73", "#E69F00",
     "#0072B2", "#F0E442", "#D55E00", "#CC79A7", "#999999"), type = "colour"),
-  palette_continuous = scales::pal_grey()
+  palette_continuous = scales::pal_grey(start = 0.1, end = 0.9)
 )
 }
 \arguments{
