@@ -28,6 +28,7 @@ Imports:
     stringr,
     systemfonts,
     tibble,
+    tidyr,
     tidyselect,
     xfun
 Suggests:

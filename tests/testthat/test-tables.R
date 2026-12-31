@@ -21,3 +21,20 @@ test_that("Non-conforming arguments are rejected", {
   ))
   expect_error(deselect_na(dat, keep = "value5"))
 })
+
+test_that("Unites work", {
+  dat <- tibble::tibble(
+    x = letters[1:3],
+    y = letters[4:6],
+    z = letters[7:9]
+  )
+  expect_snapshot(unites(
+    dat,
+    sets = list("xy" = c("x", "y"), "xz" = c("x", "z"))
+  ))
+  expect_snapshot(unites(
+    dat,
+    sets = list("xy" = c("x", "y"), "xz" = c("x", "z")),
+    remove = TRUE
+  ))
+})
