@@ -1,4 +1,4 @@
-# glebrt (development version)
+# glebrt 0.9.0
 
 - Set minimum version number of ggplot2 to 4.0.0
   - Allow setting default ink, paper and accent as well as continuous and discrete colour palettes
